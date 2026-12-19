@@ -907,19 +907,6 @@ The original object _is_ mutated:
 example  # {name: "Jayne", email: "jd@example.com"}
 ----
 
-===== #use
-
-⚠️ This method is deprecated and will be removed in the next major release.
-
-Uses the hash's keys as block arguments where the value of the block argument is equal to the value of the key found within the hash. Works best with hashes that use symbols for keys but falls back to string keys when symbol keys can't be found.
-
-[source,ruby]
-----
-example = {unit: "221B", street: "Baker Street", city: "London", country: "UK"}
-
-example.use { |unit, street| "#{unit} #{street}" }  # "221B Baker Street"
-----
-
 ==== IO
 
 ===== .void
