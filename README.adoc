@@ -15,7 +15,6 @@ Enhances the following objects:
 * Array
 * Binding
 * Data
-* DateTime
 * Hash
 * IO
 * Module
@@ -82,7 +81,6 @@ gem "refinements", require: false
 require "refinements/array"
 require "refinements/binding"
 require "refinements/data"
-require "refinements/date_time"
 require "refinements/hash"
 require "refinements/io"
 require "refinements/module"
@@ -106,7 +104,6 @@ class Example
   using Refinements::Array
   using Refinements::Binding
   using Refinements::Data
-  using Refinements::DateTime
   using Refinements::Hash
   using Refinements::IO
   using Refinements::Module
@@ -458,19 +455,6 @@ one.diff Object.new  # {:a=>[1, nil], :b=>[2, nil], :c=>[3, nil]}
 ----
 
 Any object that _is not_ the same type will have a `nil` value as shown in the last two examples.
-
-==== DateTime
-
-===== .utc
-
-⚠️ This method (and refinement) is deprecated and will be removed in the next major release.
-
-Answers new DateTime object for current UTC date/time.
-
-[source,ruby]
-----
-DateTime.utc # "#<DateTime: 2019-12-31T18:17:00+00:00 ((2458849j,65820s,181867000n),+0s,2299161j)>"
-----
 
 ==== Hash
 
