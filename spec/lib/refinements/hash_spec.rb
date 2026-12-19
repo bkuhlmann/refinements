@@ -432,23 +432,30 @@ RSpec.describe Refinements::Hash do
 
   shared_examples "flattened keys" do |method|
     it "answers same structure when keys are not nested" do
-      expect({a: 1, b: 2}.public_send(method)).to eq(a: 1, b: 2)
+      expect({a: 1, b: 2}.public_send(method)).to eq("a" => 1, "b" => 2)
     end
 
     it "answers flattened keys when keys are nested" do
-      expect({a: 1, b: {c: 2}, d: 3}.public_send(method)).to eq(a: 1, b_c: 2, d: 3)
+      expect({a: 1, b: {c: 2}, d: 3}.public_send(method)).to eq("a" => 1, "b_c" => 2, "d" => 3)
     end
 
     it "answers flattened keys when keys are deeply nested" do
-      expect({a: 1, b: {c: 2}, d: {e: {f: 3}}}.public_send(method)).to eq(a: 1, b_c: 2, d_e_f: 3)
+      expect({a: 1, b: {c: 2}, d: {e: {f: 3}}}.public_send(method)).to eq(
+        "a" => 1,
+        "b_c" => 2,
+        "d_e_f" => 3
+      )
     end
 
     it "answers prefixed keys when prefix is given" do
-      expect({a: 1, b: {c: 2}}.public_send(method, prefix: :test)).to eq(test_a: 1, test_b_c: 2)
+      expect({a: 1, b: {c: 2}}.public_send(method, prefix: :test)).to eq(
+        "test_a" => 1,
+        "test_b_c" => 2
+      )
     end
 
     it "answers flattened keys with custom delimiter" do
-      expect({a: {b: 1}}.public_send(method, delimiter: :I)).to eq(aIb: 1)
+      expect({a: {b: 1}}.public_send(method, delimiter: :I)).to eq("aIb" => 1)
     end
 
     it "answers empty hash when hash is empty" do
@@ -474,7 +481,7 @@ RSpec.describe Refinements::Hash do
       a_hash = {a: {b: 1}}
       a_hash.flatten_keys!
 
-      expect(a_hash).to eql(a_b: 1)
+      expect(a_hash).to eql("a_b" => 1)
     end
   end
 

@@ -72,7 +72,7 @@ module Refinements
 
       def flatten_keys prefix: nil, delimiter: "_"
         reduce({}) do |accumulator, (key, value)|
-          flat_key = prefix ? :"#{prefix}#{delimiter}#{key}" : key
+          flat_key = prefix ? "#{prefix}#{delimiter}#{key}" : key.to_s
 
           next accumulator.merge flat_key => value unless value.is_a? ::Hash
 
