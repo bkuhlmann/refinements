@@ -710,16 +710,16 @@ expression: `example.fetch(:desired_key) || "default_value"`.
 
 ===== #flatten_keys
 
-Flattens nested keys as top-level keys without mutating itself. Keys are converted to symbols. Does not handle nested arrays.
+Flattens nested keys as top-level keys without mutating itself. Keys are converted to strings. Does not handle nested arrays.
 
 [source,ruby]
 ----
-{a: {b: 1}}.flatten_keys prefix: :demo          # {demo_a_b: 1}
-{a: {b: 1}}.flatten_keys delimiter: :|          # {:"a|b" => 1}
+{a: {b: 1}}.flatten_keys prefix: :demo  # {"demo_a_b" => 1}
+{a: {b: 1}}.flatten_keys delimiter: :|  # {"a|b" => 1}
 
 example = {a: {b: 1}}
-example.flatten_keys                            # {a_b: 1}
-example                                         # {a: {b: 1}}
+example.flatten_keys                    # {"a_b" => 1}
+example                                 # {a: {b: 1}}
 ----
 
 ===== #flatten_keys!
@@ -728,12 +728,12 @@ Flattens nested keys as top-level keys while mutating itself. Keys are converted
 
 [source,ruby]
 ----
-{a: {b: 1}}.flatten_keys! prefix: :demo          # {demo_a_b: 1}
-{a: {b: 1}}.flatten_keys! delimiter: :|          # {:"a|b" => 1}
+{a: {b: 1}}.flatten_keys! prefix: :demo  # {"demo_a_b" => 1}
+{a: {b: 1}}.flatten_keys! delimiter: :|  # {"a|b" => 1}
 
 example = {a: {b: 1}}
-example.flatten_keys!  # {a_b: 1}
-example                # {a_b: 1}
+example.flatten_keys!                    # {"a_b" => 1}
+example                                  # {"a_b" => 1}
 ----
 
 ===== #many?
