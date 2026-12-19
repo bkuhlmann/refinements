@@ -40,9 +40,13 @@ module Refinements
         self[(minimum + 1)..]
       end
 
-      def pluralize(suffix, count = 0, replace: /$/) = count.abs == 1 ? self : sub(replace, suffix)
+      def pluralize count = 0, suffix: "s", replace: /$/
+        count.abs == 1 ? self : sub(replace, suffix)
+      end
 
-      def singularize(suffix, count = 1, replace: "") = count.abs == 1 ? sub(suffix, replace) : self
+      def singularize count = 1, suffix: "s", replace: ""
+        count.abs == 1 ? sub(suffix, replace) : self
+      end
 
       def snakecase
         return downcase unless match? DELIMITERS
