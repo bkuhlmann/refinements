@@ -3,7 +3,6 @@
 require "refinements/array"
 require "refinements/binding"
 require "refinements/data"
-require "refinements/date_time"
 require "refinements/hash"
 require "refinements/io"
 require "refinements/module"
