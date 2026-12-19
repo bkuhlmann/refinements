@@ -668,31 +668,4 @@ RSpec.describe Refinements::Hash do
       expect(a_hash).to eq(email: "test@example.com")
     end
   end
-
-  describe "#use" do
-    subject(:a_hash) { {width: 10, height: 5, depth: 22} }
-
-    it "answers deprecation warning" do
-      expectation = proc { a_hash.use { |width, height| width * height } }
-      message = "`Hash#use` is deprecated and will be removed in the next major version.\n"
-
-      expect(&expectation).to output(message).to_stderr
-    end
-
-    it "answers result of selected values where keys are symbols" do
-      area = a_hash.use { |width, height| width * height }
-      expect(area).to eq(50)
-    end
-
-    it "answers result of selected values where keys are strings" do
-      a_hash = {"width" => 10, "height" => 5, "depth" => 22}
-      area = a_hash.use { |width, height| width * height }
-
-      expect(area).to eq(50)
-    end
-
-    it "answers empty array when no block is given" do
-      expect(a_hash.use).to eq([])
-    end
-  end
 end

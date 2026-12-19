@@ -4,7 +4,6 @@ require "refinements/shared/many"
 
 module Refinements
   # Provides additional enhancements to the Hash primitive.
-  # rubocop:todo-next Metrics/ModuleLength
   module Hash
     refine ::Hash.singleton_class do
       def infinite = new { |nascence, lacuna| nascence[lacuna] = new(&nascence.default_proc) }
@@ -109,18 +108,6 @@ module Refinements
       def transform_with! **operations
         operations.each { |key, function| self[key] = function.call self[key] if key? key }
         self
-      end
-
-      def use &block
-        warn "`#{self.class}##{__method__}` is deprecated and will be removed " \
-             "in the next major version.",
-             category: :deprecated
-
-        return [] unless block
-
-        block.parameters
-             .map { |(_type, key)| self[key] || self[key.to_s] }
-             .then { |values| yield values }
       end
 
       private
