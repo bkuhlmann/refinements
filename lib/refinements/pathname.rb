@@ -59,13 +59,6 @@ module Refinements
         self
       end
 
-      def make_dir
-        warn "`#{self.class}##{__method__}` is deprecated, use `mkpath` instead.",
-             category: :deprecated
-
-        mkpath
-      end
-
       def name = basename extname
 
       def puts(content) = write "#{content}\n"

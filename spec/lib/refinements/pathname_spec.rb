@@ -63,7 +63,7 @@ RSpec.describe Refinements::Pathname do
 
   describe ".require_tree" do
     let(:one) { temp_dir.join("a.rb").write "# Test A" }
-    let(:two) { temp_dir.join("nested").make_dir.join("b.rb").write "# Test B" }
+    let(:two) { temp_dir.join("nested").mkpath.join("b.rb").write "# Test B" }
     let(:tree) { $LOADED_FEATURES.grep %r(/(a|b).rb\Z) }
 
     before { [one, two].each { |path| $LOADED_FEATURES.delete path.to_s } }
@@ -412,31 +412,6 @@ RSpec.describe Refinements::Pathname do
     end
   end
 
-  describe "#make_dir" do
-    subject(:path) { temp_dir.join "demo" }
-
-    it "prints deprecation warning" do
-      expectation = proc { path.make_dir }
-      message = "`Pathname#make_dir` is deprecated, use `mkpath` instead.\n"
-
-      expect(&expectation).to output(message).to_stderr
-    end
-
-    it "makes new directory" do
-      path.make_dir
-      expect(path.exist?).to be(true)
-    end
-
-    it "answers itself when existing" do
-      path.make_dir
-      expect(path.make_dir).to eq(path)
-    end
-
-    it "answers itself when not existing" do
-      expect(path.make_dir).to eq(path)
-    end
-  end
-
   describe "#name" do
     it "answers name of file without extension" do
       path = Pathname "example.txt"
@@ -484,12 +459,12 @@ RSpec.describe Refinements::Pathname do
     subject(:path) { temp_dir.join "test" }
 
     it "removes exsiting directory" do
-      path.make_dir.remove_dir
+      path.mkpath.remove_dir
       expect(path.exist?).to be(false)
     end
 
     it "answers itself after being removed" do
-      path.make_dir
+      path.mkpath
       expect(path.remove_dir).to eq(path)
     end
 
@@ -525,7 +500,7 @@ RSpec.describe Refinements::Pathname do
 
   describe "#touch" do
     context "with existing directory" do
-      subject(:path) { temp_dir.join("test").make_dir }
+      subject(:path) { temp_dir.join("test").mkpath }
 
       it_behaves_like "a touchable path"
     end
