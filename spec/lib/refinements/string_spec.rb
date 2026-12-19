@@ -225,73 +225,69 @@ RSpec.describe Refinements::String do
 
   describe "#pluralize" do
     it "answers plural by default" do
-      expect("apple".pluralize("s")).to eq("apples")
-    end
-
-    it "answers plural with zero count" do
-      expect("apple".pluralize("s", 0)).to eq("apples")
+      expect("apple".pluralize).to eq("apples")
     end
 
     it "answers plural with count greater than one" do
-      expect("apple".pluralize("s", 2)).to eq("apples")
+      expect("apple".pluralize(2)).to eq("apples")
     end
 
     it "answers plural with count less than one" do
-      expect("apple".pluralize("s", -2)).to eq("apples")
+      expect("apple".pluralize(-2)).to eq("apples")
     end
 
-    it "answers singular with positive count of one" do
-      expect("apple".pluralize("s", 1)).to eq("apple")
+    it "answers singular with one count" do
+      expect("apple".pluralize(1)).to eq("apple")
     end
 
     it "ansers singular with negative count of one" do
-      expect("apple".pluralize("s", -1)).to eq("apple")
+      expect("apple".pluralize(-1)).to eq("apple")
     end
 
     it "answers plural with suffix replacement" do
-      expect("cactus".pluralize("i", replace: "us")).to eq("cacti")
+      expect("cactus".pluralize(suffix: "i", replace: "us")).to eq("cacti")
     end
 
     it "answers plural with body replacement" do
-      expect("cul-de-sac".pluralize("ls", replace: "l")).to eq("culs-de-sac")
+      expect("cul-de-sac".pluralize(suffix: "ls", replace: "l")).to eq("culs-de-sac")
     end
   end
 
   describe "#singularize" do
     it "answers singular by default" do
-      expect("apples".singularize("s")).to eq("apple")
+      expect("apples".singularize).to eq("apple")
     end
 
     it "answers singular with regular expession" do
-      expect("sacks".singularize(/s$/)).to eq("sack")
+      expect("sacks".singularize(suffix: /s$/)).to eq("sack")
     end
 
     it "answers singular with positive count of one" do
-      expect("apples".singularize("s", 1)).to eq("apple")
+      expect("apples".singularize(1)).to eq("apple")
     end
 
     it "answers singular with negative count of one" do
-      expect("apples".singularize("s", -1)).to eq("apple")
+      expect("apples".singularize(-1)).to eq("apple")
     end
 
     it "answers plural with zero count" do
-      expect("apples".singularize("s", 0)).to eq("apples")
+      expect("apples".singularize(0)).to eq("apples")
     end
 
     it "answers plural with count greater than one" do
-      expect("apples".singularize("s", 2)).to eq("apples")
+      expect("apples".singularize(2)).to eq("apples")
     end
 
     it "answers plural with count less than one" do
-      expect("apples".singularize("s", -2)).to eq("apples")
+      expect("apples".singularize(-2)).to eq("apples")
     end
 
     it "answers singular with simple replacement" do
-      expect("cacti".singularize("i", replace: "us")).to eq("cactus")
+      expect("cacti".singularize(suffix: "i", replace: "us")).to eq("cactus")
     end
 
     it "answers singular with body replacement" do
-      expect("culs-de-sac".singularize("ls", replace: "l")).to eq("cul-de-sac")
+      expect("culs-de-sac".singularize(suffix: "ls", replace: "l")).to eq("cul-de-sac")
     end
   end
 
